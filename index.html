@@ -14,7 +14,7 @@
   >
 
   <style>
-    /* Palette: the three marbles from the sorter (wood, silver, clear green) */
+    /* colors */
     :root {
       --green: #0f4a35;
       --green-raised: #1d6449;
@@ -80,7 +80,7 @@
       max-width: 44ch;
     }
 
-    /* Header */
+    /* header */
     .site-head {
       position: sticky;
       top: 0;
@@ -101,7 +101,7 @@
     .site-head nav { display: flex; gap: clamp(14px, 3vw, 32px); }
     .site-head nav a { padding: 12px 0; }
 
-    /* Intro and sorter diagram */
+    /* intro */
     .intro { background: var(--green); color: #fff; overflow: hidden; }
     .intro .wrap {
       display: grid;
@@ -136,7 +136,7 @@
     button:hover:not(:disabled) { background: var(--green-pale); color: var(--green); }
     button:disabled { opacity: 0.5; cursor: default; }
 
-    /* Project list */
+    /* project list */
     .index { padding-block: clamp(56px, 8vw, 104px) 0; }
     .index ul { list-style: none; padding: 0; margin-top: 28px; max-width: none; }
     .index li { margin: 0; border-top: 1px solid var(--silver-line); }
@@ -154,7 +154,7 @@
     .index span { color: var(--ink-soft); }
     .index a:hover strong { color: var(--wood); text-decoration: underline; text-decoration-thickness: 2px; }
 
-    /* Projects */
+    /* projects */
     .project { padding-top: var(--section); }
     .split { display: grid; gap: var(--gap); align-items: start; }
     .split.text-first { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
@@ -190,13 +190,13 @@
     th { font-weight: 600; }
     caption { text-align: left; font: 600 1.4rem/1.25 var(--display); padding-bottom: 12px; }
 
-    /* Full write-ups */
+    /* write ups */
     details { margin-top: clamp(32px, 4vw, 48px); border-top: 1px solid var(--silver-line); border-bottom: 1px solid var(--silver-line); }
     summary { padding: 16px 0; font-weight: 600; color: var(--wood); cursor: pointer; }
     summary:hover { text-decoration: underline; }
     .writeup { padding: 12px 0 36px; }
 
-    /* Carnival golf */
+    /* golf */
     .band { margin-top: var(--section); padding-block: clamp(64px, 9vw, 120px); background: var(--silver); }
     .band + .project { padding-top: clamp(72px, 9vw, 120px); }
     .band .project { padding-top: 0; }
@@ -205,21 +205,26 @@
     .scores tfoot th, .scores tfoot td { font: 600 2rem/1 var(--display); border-bottom: 0; padding-top: 20px; }
     .scores .winner { color: var(--wood); }
 
-    /* Models */
+    /* models */
     .models { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(48px, 7vw, 88px) var(--gap); margin-top: 44px; align-items: end; }
     .models article:nth-child(4n + 1), .models article:nth-child(4n) { grid-column: span 7; }
     .models article:nth-child(4n + 2), .models article:nth-child(4n + 3) { grid-column: span 5; }
     .models article { align-self: start; }
     .models h3 { margin-top: 20px; }
 
-    /* Skills */
+    /* skills */
     .skills { margin: 36px 0 0; }
     .skills div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); gap: 4px var(--gap); padding: 20px 0; border-top: 1px solid var(--silver-line); }
     .skills dt { font: 600 1.4rem/1.3 var(--display); }
-    .skills dt span { display: block; font: 400 1rem/1.5 var(--body); color: var(--ink-soft); }
+    .skills dt { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: center; align-content: start; }
+    .skills dt span { display: block; grid-column: 2; font: 400 1rem/1.5 var(--body); color: var(--ink-soft); }
+    .skill-icon { grid-column: 1; grid-row: 1 / span 2; width: 44px; height: 44px; object-fit: contain; }
+    /* fix chip size and white rust icon */
+    .skill-icon.is-padded { transform: scale(1.18); }
+    .skill-icon.is-white { filter: brightness(0); }
     .skills dd { margin: 0; max-width: 60ch; }
 
-    /* Contact */
+    /* contact */
     .contact { margin-top: var(--section); padding-block: clamp(64px, 9vw, 112px) 40px; background: var(--green); color: #fff; }
     .contact a { color: #fff; }
     .contact .email { display: inline-block; margin: 24px 0 20px; font: 600 clamp(1.2rem, 3.6vw, 2.4rem)/1.2 var(--display); overflow-wrap: anywhere; }
@@ -227,7 +232,7 @@
     .contact footer { margin-top: clamp(56px, 8vw, 96px); font-size: 0.95rem; color: var(--green-pale); }
     .contact :focus-visible { outline-color: #fff; }
 
-    /* Enlarged image */
+    /* big image */
     dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 72px 24px 24px; border: 0; background: var(--ink); }
     dialog img { display: block; width: 100%; height: 100%; object-fit: contain; }
     dialog button { position: absolute; top: 14px; right: 24px; padding: 8px 16px; }
@@ -275,7 +280,7 @@
   </header>
 
   <main>
-    <!-- INTRO -->
+    <!-- intro -->
     <section id="about" class="intro">
       <div class="wrap">
         <div>
@@ -310,7 +315,7 @@
       </div>
     </section>
 
-    <!-- PROJECT LIST -->
+    <!-- project list -->
     <section id="projects" class="index wrap">
       <h2>Projects</h2>
       <ul>
@@ -323,7 +328,7 @@
       </ul>
     </section>
 
-    <!-- MARBLE SORTER -->
+    <!-- marble sorter -->
     <section id="marble-sorter" class="project wrap">
       <div class="split text-first">
         <div class="stack">
@@ -368,7 +373,7 @@
       -->
     </section>
 
-    <!-- TUG OF WAR -->
+    <!-- tug of war -->
     <section id="tug-of-war" class="project wrap">
       <div class="split image-first">
         <a class="shot" href="assets/slow_car.png"><img src="assets/slow_car.png" alt="VEX V5 tug-of-war robot"></a>
@@ -436,7 +441,7 @@
       </details>
     </section>
 
-    <!-- AUTOMATA -->
+    <!-- automata -->
     <section id="automata" class="project wrap">
       <div class="split text-first">
         <div class="stack">
@@ -494,7 +499,7 @@
       </details>
     </section>
 
-    <!-- DRONE -->
+    <!-- drone -->
     <section id="drone" class="project wrap">
       <h2>Drone with a top hat</h2>
       <p class="lead">
@@ -538,7 +543,7 @@
       </details>
     </section>
 
-    <!-- CARNIVAL GOLF -->
+    <!-- golf -->
     <div class="band">
       <section id="carnival-golf" class="project wrap">
         <div class="split text-first">
@@ -615,7 +620,7 @@
       </section>
     </div>
 
-    <!-- MODELS -->
+    <!-- models -->
     <section id="models" class="project wrap">
       <h2>Clock, sculpture, and charm</h2>
       <div class="models">
@@ -658,21 +663,21 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- skills -->
     <section id="skills" class="project wrap">
       <h2>Skills</h2>
       <dl class="skills">
-        <div><dt>Python <span>Advanced</span></dt><dd>Automation tools, data processing scripts, small analysis tasks with numpy and pandas, and games made with pygame.</dd></div>
-        <div><dt>HTML and CSS <span>Proficient</span></dt><dd>This portfolio and other GitHub Pages sites, with responsive layouts, accessible markup, and basic animation.</dd></div>
-        <div><dt>Lua <span>Intermediate</span></dt><dd>Game scripting, plugins, event scripts, and state machines.</dd></div>
-        <div><dt>C++ <span>Intermediate</span></dt><dd>Simple engines, embedded firmware, and microcontroller code. Comfortable with pointers and basic STL.</dd></div>
-        <div><dt>Rust <span>Learning</span></dt><dd>Small command-line tools and systems experiments while I learn ownership, lifetimes, and async.</dd></div>
-        <div><dt>Electronics</dt><dd>Circuit design, breadboarding, PCB prototyping, soldering, and microcontrollers (Arduino and AVR).</dd></div>
+        <div><dt><img class="skill-icon" src="assets/python.png" alt="" width="44" height="44">Python <span>Advanced</span></dt><dd>Automation tools, data processing scripts, small analysis tasks with numpy and pandas, and games made with pygame.</dd></div>
+        <div><dt><img class="skill-icon" src="assets/html.png" alt="" width="44" height="44">HTML and CSS <span>Proficient</span></dt><dd>This portfolio and other GitHub Pages sites, with responsive layouts, accessible markup, and basic animation.</dd></div>
+        <div><dt><img class="skill-icon" src="assets/lua.png" alt="" width="44" height="44">Lua <span>Intermediate</span></dt><dd>Game scripting, plugins, event scripts, and state machines.</dd></div>
+        <div><dt><img class="skill-icon" src="assets/cpp.png" alt="" width="44" height="44">C++ <span>Intermediate</span></dt><dd>Simple engines, embedded firmware, and microcontroller code. Comfortable with pointers and basic STL.</dd></div>
+        <div><dt><img class="skill-icon is-white" src="assets/rust.png" alt="" width="44" height="44">Rust <span>Learning</span></dt><dd>Small command-line tools and systems experiments while I learn ownership, lifetimes, and async.</dd></div>
+        <div><dt><img class="skill-icon is-padded" src="assets/electronics.png" alt="" width="44" height="44">Electronics</dt><dd>Circuit design, breadboarding, PCB prototyping, soldering, and microcontrollers (Arduino and AVR).</dd></div>
       </dl>
     </section>
   </main>
 
-  <!-- CONTACT -->
+  <!-- contact -->
   <section id="contact" class="contact">
     <div class="wrap">
       <h2>Contact</h2>
@@ -690,7 +695,7 @@
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    // Enlarge images
+    // click to make image big
     (function () {
       const viewer = document.getElementById("viewer");
       const image = viewer.querySelector("img");
@@ -708,7 +713,7 @@
       viewer.addEventListener("click", () => viewer.close());
     })();
 
-    // Marble sorter diagram
+    // sorter drawing
     (function () {
       const svg = document.getElementById("sorter");
       const status = document.getElementById("sorter-status");
@@ -736,7 +741,7 @@
       }
       const place = (node, x, y) => node.setAttribute("transform", `translate(${x} ${y})`);
 
-      // Tray and cups
+      // tray and cups
       el("rect", { x: 178, y: 462, width: 64, height: 62, rx: 3, fill: BACK, stroke: LINE, "stroke-width": 2 });
       el("path", { d: "M64 432v12a146 50 0 0 0 292 0v-12", fill: BACK, stroke: LINE, "stroke-width": 2 });
       el("ellipse", { cx: X, cy: 432, rx: 146, ry: 50, fill: RAISED, stroke: LINE, "stroke-width": 2 });
@@ -749,7 +754,7 @@
         return { group, inside, count: 0 };
       });
 
-      // Chute, cut off cleanly at the left edge of the diagram
+      // chute
       const clip = el("clipPath", { id: "chute-clip" });
       el("rect", { x: 0, y: 0, width: 420, height: 540 }, clip);
       const chuteLayer = el("g", { "clip-path": "url(#chute-clip)" });
@@ -760,7 +765,7 @@
       const track = el("path", { d: "M-260 14.7 L120 78 Q210 93 210 160 L210 196", fill: "none" });
       const trackLength = track.getTotalLength();
 
-      // Motors, gates, sensor
+      // motors and sensor
       function motor(y) {
         const gate = el("rect", { x: 172, y: y - 3, width: 56, height: 6, fill: "#fff" });
         el("rect", { x: 128, y: y - 18, width: 46, height: 36, rx: 3, fill: RAISED, stroke: LINE, "stroke-width": 2 });
@@ -840,20 +845,20 @@
         const type = TYPES[m.type];
         const cup = cups[m.type];
 
-        // Motor 1 lets one in
+        // motor 1 lets a marble in
         await tween(160 * pace, (t) => slide(gateIn, t));
         await tween(300 * pace, (t) => place(m.group, X, 196 + 81 * t * t));
         await tween(160 * pace, (t) => slide(gateIn, 1 - t));
         tween(260 * pace, (t) => drawQueue(ease(t) - 1));
 
-        // Sensor reads it
+        // sensor checks it
         beam.setAttribute("fill", type.fill);
         eye.setAttribute("fill", type.fill);
         await tween(460 * pace, (t) => beam.setAttribute("opacity", 0.9 * Math.sin(Math.PI * t)));
         beam.setAttribute("opacity", 0);
         status.textContent = `Sensor reads ${type.name}`;
 
-        // Servo turns the tray the short way round
+        // servo turns the tray
         const from = angle;
         const turn = 2 * Math.PI;
         let delta = (-(m.type * turn) / 3 - from) % turn;
@@ -861,7 +866,7 @@
         if (delta < -Math.PI) delta += turn;
         if (Math.abs(delta) > 0.01) await tween(620 * pace, (t) => drawTray(from + delta * ease(t)));
 
-        // Motor 2 lets it out
+        // motor 2 lets it out
         const [dx, dy] = SPOTS[cup.count];
         await tween(160 * pace, (t) => slide(gateOut, t));
         await tween(380 * pace, (t) => place(m.group, X + dx * t * t, 277 + (462 + dy - 277) * t * t));
